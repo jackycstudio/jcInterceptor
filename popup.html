@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JC Interceptor</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🛡️ JC Interceptor</h1>
+      <div class="toggle-container">
+        <label class="switch">
+          <input type="checkbox" id="enableToggle">
+          <span class="slider"></span>
+        </label>
+        <span id="statusText">Enabled</span>
+      </div>
+    </header>
+
+    <div class="settings">
+      <label class="checkbox-label">
+        <input type="checkbox" id="corsBypassToggle">
+        <span>CORS Bypass</span>
+      </label>
+    </div>
+
+    <div class="rules-section">
+      <div class="section-header">
+        <h2>Redirect Rules</h2>
+        <button id="addRuleBtn" class="btn btn-primary">+ Add Rule</button>
+      </div>
+      
+      <div id="rulesList" class="rules-list">
+        <div class="empty-state">
+          <p>No rules configured yet</p>
+          <p class="hint">Click "Add Rule" to create your first redirect rule</p>
+        </div>
+      </div>
+    </div>
+
+    <div id="ruleModal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 id="modalTitle">Add New Rule</h2>
+          <button class="close-btn" id="closeModal">&times;</button>
+        </div>
+        
+        <form id="ruleForm">
+          <div class="form-group">
+            <label for="ruleName">Rule Name</label>
+            <input type="text" id="ruleName" placeholder="My Redirect Rule" required>
+          </div>
+
+          <div class="form-group">
+            <label for="matchType">Match Type</label>
+            <select id="matchType">
+              <option value="contains">Contains</option>
+              <option value="exact">Exact Match</option>
+              <option value="startsWith">Starts With</option>
+              <option value="regex">Regex</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="matchUrl">Match URL Pattern</label>
+            <input type="text" id="matchUrl" placeholder="example.com/api" required>
+          </div>
+
+          <div class="form-group">
+            <label for="actionType">Action Type</label>
+            <select id="actionType">
+              <option value="redirect">Redirect</option>
+              <option value="block">Block</option>
+              <option value="corsBypass">CORS Bypass</option>
+            </select>
+          </div>
+
+          <div class="form-group" id="redirectUrlGroup">
+            <label for="redirectUrl">Redirect To URL</label>
+            <input type="text" id="redirectUrl" placeholder="https://localhost:3000/api">
+          </div>
+
+          <div class="form-group" id="corsSettingsGroup" style="display: none;">
+            <label>CORS Settings</label>
+            <div class="form-subgroup">
+              <label for="allowOrigin">Access-Control-Allow-Origin</label>
+              <input type="text" id="allowOrigin" placeholder="*">
+            </div>
+            <div class="form-subgroup">
+              <label for="allowMethods">Access-Control-Allow-Methods</label>
+              <input type="text" id="allowMethods" placeholder="GET, POST, PUT, DELETE, PATCH, OPTIONS">
+            </div>
+            <div class="form-subgroup">
+              <label for="allowHeaders">Access-Control-Allow-Headers</label>
+              <input type="text" id="allowHeaders" placeholder="*">
+            </div>
+            <div class="form-subgroup">
+              <label class="checkbox-label">
+                <input type="checkbox" id="allowCredentials">
+                <span>Access-Control-Allow-Credentials</span>
+              </label>
+            </div>
+            <div class="form-subgroup">
+              <label for="exposeHeaders">Access-Control-Expose-Headers</label>
+              <input type="text" id="exposeHeaders" placeholder="*">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="priority">Priority (higher = more important)</label>
+            <input type="number" id="priority" value="1" min="1" max="100">
+          </div>
+
+          <div class="form-actions">
+            <button type="button" class="btn btn-secondary" id="cancelBtn">Cancel</button>
+            <button type="submit" class="btn btn-primary">Save Rule</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <footer>
+      <button id="optionsBtn" class="btn btn-link">Advanced Options</button>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

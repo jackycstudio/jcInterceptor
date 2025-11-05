@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JC Interceptor - Options</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🛡️ JC Interceptor - Advanced Options</h1>
+    </header>
+
+    <div class="content">
+      <section class="section">
+        <h2>Global Settings</h2>
+        
+        <div class="setting-item">
+          <div class="setting-info">
+            <h3>Enable Request Interception</h3>
+            <p>Enable or disable all request interception rules</p>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="interceptEnabled">
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="setting-item">
+          <div class="setting-info">
+            <h3>CORS Bypass</h3>
+            <p>Automatically add permissive CORS headers to all responses</p>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="corsBypassEnabled">
+            <span class="slider"></span>
+          </label>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>Rules Management</h2>
+        
+        <div class="rules-table-container">
+          <table class="rules-table" id="rulesTable">
+            <thead>
+              <tr>
+                <th>Enabled</th>
+                <th>Name</th>
+                <th>Match Pattern</th>
+                <th>Action</th>
+                <th>Redirect URL</th>
+                <th>Priority</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="rulesTableBody">
+              <tr class="empty-row">
+                <td colspan="7">No rules configured</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="button-group">
+          <button id="addRuleBtn" class="btn btn-primary">+ Add New Rule</button>
+          <button id="importBtn" class="btn btn-secondary">📥 Import</button>
+          <button id="exportBtn" class="btn btn-secondary">📤 Export</button>
+          <button id="clearAllBtn" class="btn btn-danger">🗑️ Clear All</button>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>Import/Export</h2>
+        
+        <div class="info-box">
+          <h3>Export Rules</h3>
+          <p>Export your rules as JSON to backup or share with others</p>
+          <button id="exportJsonBtn" class="btn btn-secondary">Export as JSON</button>
+        </div>
+
+        <div class="info-box">
+          <h3>Import Rules</h3>
+          <p>Import rules from a JSON file</p>
+          <input type="file" id="importFileInput" accept=".json" style="display: none;">
+          <button id="importJsonBtn" class="btn btn-secondary">Choose File</button>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>Usage Tips</h2>
+        <div class="tips">
+          <div class="tip-item">
+            <h4>🎯 Match Types</h4>
+            <ul>
+              <li><strong>Contains:</strong> Matches URLs containing the pattern anywhere</li>
+              <li><strong>Exact:</strong> Matches exact URL string</li>
+              <li><strong>Starts With:</strong> Matches URLs beginning with the pattern</li>
+              <li><strong>Regex:</strong> Use regular expressions for advanced matching</li>
+            </ul>
+          </div>
+
+          <div class="tip-item">
+            <h4>🔀 Action Types</h4>
+            <ul>
+              <li><strong>Redirect:</strong> Redirect matching requests to a different URL</li>
+              <li><strong>Block:</strong> Block matching requests entirely</li>
+            </ul>
+          </div>
+
+          <div class="tip-item">
+            <h4>⚡ Priority</h4>
+            <p>Higher priority rules are evaluated first. Use this to create specific overrides for more general rules.</p>
+          </div>
+
+          <div class="tip-item">
+            <h4>🌐 CORS Bypass</h4>
+            <p>When enabled, global CORS headers are applied. If you add any <em>CORS Bypass</em> rules, only matching requests get CORS headers. Configure per-rule headers in the popup.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <footer>
+      <p>JC Interceptor v1.0.0</p>
+      <div id="statusMessage" class="status-message"></div>
+    </footer>
+  </div>
+
+  <script src="options.js"></script>
+</body>
+</html>

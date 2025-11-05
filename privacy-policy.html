@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Privacy Policy – JC-Interceptor</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 800px;
+      margin: 40px auto;
+      padding: 0 20px;
+      line-height: 1.6;
+      color: #333;
+    }
+    h1, h2 {
+      color: #0A2A5F;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+    th, td {
+      border: 1px solid #ccc;
+      padding: 8px;
+      text-align: left;
+    }
+    th {
+      background-color: #f5f5f5;
+    }
+  </style>
+</head>
+<body>
+  <h1>Privacy Policy for JC-Interceptor</h1>
+  <p><strong>Effective Date:</strong> [Insert Date]</p>
+
+  <h2>1. Overview</h2>
+  <p>JC-Interceptor is a Chrome extension designed to intercept and redirect network requests based on user-defined rules. This privacy policy explains what data the extension accesses, how it is used, and how users remain in control.</p>
+
+  <h2>2. Data Collection</h2>
+  <p>JC-Interceptor does <strong>not collect</strong>, store, or transmit any personally identifiable information (PII), browsing history, or user content. All functionality is executed locally within the user's browser.</p>
+
+  <h2>3. Permissions and Their Use</h2>
+  <table>
+    <tr>
+      <th>Permission</th>
+      <th>Purpose</th>
+    </tr>
+    <tr>
+      <td>storage</td>
+      <td>Used to save user-defined rules and preferences locally. No data is synced or transmitted externally.</td>
+    </tr>
+    <tr>
+      <td>declarativeNetRequest</td>
+      <td>Enables interception and redirection of network requests using Chrome’s built-in API. No external communication occurs.</td>
+    </tr>
+    <tr>
+      <td>declarativeNetRequestWithHostAccess</td>
+      <td>Allows rule application to specific host patterns defined by the user. Host access is limited to rule scope.</td>
+    </tr>
+    <tr>
+      <td>declarativeNetRequestFeedback</td>
+      <td>Provides feedback on active rules for transparency and user control.</td>
+    </tr>
+    <tr>
+      <td>tabs</td>
+      <td>Used to associate interception behavior with specific tabs. Only metadata (tab ID and URL) is accessed; no content is read.</td>
+    </tr>
+    <tr>
+      <td>host_permissions</td>
+      <td>Required to apply rules to specific domains. Access is limited to user-configured hosts.</td>
+    </tr>
+  </table>
+
+  <h2>4. Third-Party Sharing</h2>
+  <p>JC-Interceptor does <strong>not share</strong> any data with third parties. There are no analytics, advertising, or tracking integrations.</p>
+
+  <h2>5. User Control</h2>
+  <p>Users have full control over:</p>
+  <ul>
+    <li>Which rules are active</li>
+    <li>Which hosts are affected</li>
+    <li>When and how interception occurs</li>
+  </ul>
+  <p>All configurations are stored locally and can be modified or deleted at any time via the extension interface.</p>
+
+  <h2>6. Security</h2>
+  <p>JC-Interceptor uses Chrome’s declarativeNetRequest API, which ensures that interception logic is sandboxed and secure. No remote code is executed, and no external scripts are loaded.</p>
+
+  <h2>7. Contact</h2>
+  <p>For questions or concerns about this privacy policy, please contact the developer at:<br>
+  <strong>[Insert your email or GitHub contact page]</strong></p>
+</body>
+</html>
